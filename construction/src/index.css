@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 94%;
+    --foreground: 0 0% 11%;
+
+    --card: 30 15% 92%;
+    --card-foreground: 0 0% 11%;
+
+    --popover: 30 20% 94%;
+    --popover-foreground: 0 0% 11%;
+
+    --primary: 0 0% 8%;
+    --primary-foreground: 30 20% 94%;
+
+    --secondary: 0 0% 84%;
+    --secondary-foreground: 0 0% 11%;
+
+    --muted: 30 10% 88%;
+    --muted-foreground: 0 0% 42%;
+
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 82%;
+    --input: 30 10% 82%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.5rem;
+
+    --rust: 28 87% 38%;
+    --rust-foreground: 0 0% 100%;
+    --cement: 30 20% 94%;
+    --steel: 0 0% 8%;
+    --steel-light: 0 0% 16%;
+    --warm-gray: 0 0% 42%;
+    --concrete: 0 0% 84%;
+
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 16%), hsl(0 0% 11%));
+    --gradient-cta: linear-gradient(135deg, hsl(25 95% 53%), hsl(28 87% 38%));
+    --gradient-steel: linear-gradient(180deg, hsl(0 0% 8%), hsl(0 0% 14%));
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.1);
+    --shadow-card-hover: 0 12px 40px -8px hsl(0 0% 0% / 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .gradient-cta {
+    background: var(--gradient-cta);
+  }
+  .gradient-steel {
+    background: var(--gradient-steel);
+  }
+  .text-gradient-accent {
+    background: var(--gradient-cta);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+  .industrial-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}

@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 213 80% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 213 60% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 213 60% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 220 85% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 193 100% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 213 40% 18%;
+    --muted-foreground: 200 20% 70%;
+
+    --accent: 0 100% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 30% 20%;
+    --input: 213 30% 20%;
+    --ring: 193 100% 42%;
+
+    --radius: 1rem;
+
+    --ocean-deep: 220 85% 30%;
+    --ocean-mid: 200 70% 20%;
+    --ocean-light: 193 100% 42%;
+    --coral: 0 100% 70%;
+    --sand: 40 30% 90%;
+
+    --sidebar-background: 213 60% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 193 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 40% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 213 30% 20%;
+    --sidebar-ring: 193 100% 42%;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-xl border border-white/15 shadow-2xl;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 30px hsl(var(--ocean-light) / 0.4), 0 0 60px hsl(var(--ocean-light) / 0.15);
+  }
+
+  .glow-coral {
+    box-shadow: 0 0 30px hsl(var(--coral) / 0.4), 0 0 60px hsl(var(--coral) / 0.15);
+  }
+
+  .text-gradient-ocean {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--ocean-light)), hsl(var(--secondary)), hsl(var(--coral)));
+  }
+
+  .bg-ocean-gradient {
+    background: linear-gradient(180deg, hsl(213 80% 6%) 0%, hsl(213 70% 10%) 30%, hsl(200 60% 14%) 60%, hsl(193 50% 18%) 100%);
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
+
+/* Bubble animation */
+@keyframes bubble-rise {
+  0% { transform: translateY(100vh) scale(0.4); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes light-ray {
+  0%, 100% { opacity: 0.03; transform: rotate(-15deg) scaleY(1); }
+  50% { opacity: 0.08; transform: rotate(-15deg) scaleY(1.1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-bubble {
+  animation: bubble-rise linear infinite;
+}
+
+.animate-light-ray {
+  animation: light-ray 6s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}

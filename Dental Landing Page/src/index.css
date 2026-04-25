@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 170 100% 99%;
+    --foreground: 210 60% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 60% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 60% 14%;
+
+    --primary: 189 100% 43%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 152 74% 57%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 180 33% 96%;
+    --muted-foreground: 210 20% 46%;
+
+    --accent: 263 86% 76%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 189 40% 90%;
+    --input: 189 40% 90%;
+    --ring: 189 100% 43%;
+
+    --radius: 1rem;
+
+    /* Custom dental tokens */
+    --dental-aqua: 189 100% 43%;
+    --dental-mint: 152 74% 57%;
+    --dental-deep: 210 60% 14%;
+    --dental-lavender: 263 86% 76%;
+    --dental-gold: 43 96% 56%;
+    --dental-sky: 195 100% 94%;
+    --dental-ice: 170 100% 99%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 60% 6%;
+    --foreground: 170 100% 99%;
+    --card: 210 50% 10%;
+    --card-foreground: 170 100% 99%;
+    --popover: 210 50% 10%;
+    --popover-foreground: 170 100% 99%;
+    --primary: 189 100% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 74% 57%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 40% 15%;
+    --muted-foreground: 210 20% 65%;
+    --accent: 263 86% 76%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 40% 20%;
+    --input: 210 40% 20%;
+    --ring: 189 100% 43%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-lg;
+  }
+  .dental-gradient {
+    background: linear-gradient(135deg, hsl(var(--dental-aqua) / 0.08), hsl(var(--dental-mint) / 0.06), hsl(var(--dental-sky)));
+  }
+  .glow-aqua {
+    box-shadow: 0 0 30px hsl(var(--dental-aqua) / 0.2), 0 0 60px hsl(var(--dental-aqua) / 0.1);
+  }
+  .glow-mint {
+    box-shadow: 0 0 30px hsl(var(--dental-mint) / 0.2), 0 0 60px hsl(var(--dental-mint) / 0.1);
+  }
+  .text-gradient-dental {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--dental-aqua)), hsl(var(--dental-mint)));
+  }
+  .btn-dental-primary {
+    @apply px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--dental-gold)), hsl(43 96% 62%));
+    color: hsl(var(--dental-deep));
+    box-shadow: 0 4px 20px hsl(var(--dental-gold) / 0.3);
+  }
+  .btn-dental-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px hsl(var(--dental-gold) / 0.4);
+  }
+  .btn-dental-secondary {
+    @apply px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 border-2;
+    border-color: hsl(var(--dental-aqua));
+    color: hsl(var(--dental-aqua));
+    background: hsl(var(--dental-aqua) / 0.05);
+  }
+  .btn-dental-secondary:hover {
+    background: hsl(var(--dental-aqua) / 0.1);
+    transform: translateY(-2px);
+  }
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--dental-aqua) / 0.2); }
+  50% { box-shadow: 0 0 40px hsl(var(--dental-aqua) / 0.4); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-sparkle { animation: sparkle 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }

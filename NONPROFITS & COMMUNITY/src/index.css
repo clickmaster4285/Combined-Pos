@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 28 100% 97%;
+    --foreground: 18 25% 13%;
+
+    --card: 28 60% 95%;
+    --card-foreground: 18 25% 13%;
+
+    --popover: 28 100% 97%;
+    --popover-foreground: 18 25% 13%;
+
+    --primary: 18 52% 54%;
+    --primary-foreground: 28 100% 97%;
+
+    --secondary: 28 100% 97%;
+    --secondary-foreground: 18 25% 13%;
+
+    --muted: 25 40% 92%;
+    --muted-foreground: 18 15% 44%;
+
+    --accent: 35 73% 62%;
+    --accent-foreground: 18 25% 13%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 30% 85%;
+    --input: 25 30% 85%;
+    --ring: 18 52% 54%;
+
+    --radius: 0.75rem;
+
+    --highlight: 0 30% 75%;
+    --highlight-foreground: 18 25% 13%;
+
+    --surface: 25 45% 91%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Source Sans 3', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(28 100% 97%), hsl(25 45% 91%), hsl(0 30% 75% / 0.3));
+  }
+
+  .gradient-cta {
+    background: linear-gradient(135deg, hsl(35 73% 62%), hsl(18 52% 54%));
+  }
+
+  .gradient-warm {
+    background: linear-gradient(180deg, hsl(28 100% 97%), hsl(25 45% 91%));
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(18 52% 54%), hsl(35 73% 62%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
